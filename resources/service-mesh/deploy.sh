@@ -20,7 +20,7 @@ fi
 #
 helm repo add istio https://istio-release.storage.googleapis.com/charts
 helm repo update
-ISTIO_VERSION='1.28.0'
+ISTIO_VERSION='1.30.9'
 
 #
 # Install the Istio base system with custom resource definitions

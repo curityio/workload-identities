@@ -112,5 +112,5 @@ The script then outputs the header and payload of the access token that the work
 Tear down the cluster when you have finished testing:
 
 ```bash
-./4-delete-cluster.sh
+./delete-cluster.sh
 ```
