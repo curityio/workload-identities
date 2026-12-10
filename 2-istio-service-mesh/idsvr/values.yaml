@@ -22,6 +22,8 @@ curity:
       sidecar.istio.io/inject: 'true'
     serviceAccount:
       name: curity-idsvr-runtime
+    logging:
+      level: DEBUG
 
   config:
     uiEnabled: true

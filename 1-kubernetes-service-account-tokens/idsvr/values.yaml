@@ -18,6 +18,8 @@ curity:
   runtime:
     serviceAccount:
       name: curity-idsvr-runtime
+    logging:
+      level: INFO
 
   config:
     uiEnabled: true

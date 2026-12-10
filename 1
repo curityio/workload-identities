@@ -1,0 +1,274 @@
+Name:             curity-idsvr-runtime-5c5696bd9b-dgj99
+Namespace:        curity
+Priority:         0
+Service Account:  curity-idsvr-runtime
+Node:             curitydemo-worker2/172.27.0.3
+Start Time:       Thu, 10 Dec 2026 12:50:14 +0100
+Labels:           app.kubernetes.io/instance=curity
+                  app.kubernetes.io/managed-by=Helm
+                  app.kubernetes.io/name=idsvr
+                  helm.sh/chart=idsvr-0.13.29
+                  pod-template-hash=5c5696bd9b
+                  role=curity-idsvr-runtime
+                  security.istio.io/tlsMode=istio
+                  service.istio.io/canonical-name=idsvr
+                  service.istio.io/canonical-revision=latest
+                  sidecar.istio.io/inject=true
+Annotations:      inject.istio.io/templates: sidecar,spire
+                  istio.io/rev: default
+                  kubectl.kubernetes.io/default-container: idsvr-runtime
+                  kubectl.kubernetes.io/default-logs-container: idsvr-runtime
+                  prometheus.io/path: /stats/prometheus
+                  prometheus.io/port: 15020
+                  prometheus.io/scrape: true
+                  sidecar.istio.io/status:
+                    {"initContainers":["istio-init","istio-proxy"],"containers":null,"volumes":["workload-socket","credential-socket","workload-certs","istio-...
+Status:           Pending
+IP:               10.244.2.9
+IPs:
+  IP:           10.244.2.9
+Controlled By:  ReplicaSet/curity-idsvr-runtime-5c5696bd9b
+Init Containers:
+  istio-init:
+    Container ID:  containerd://8c7e5838fa7f0eafcead95106a518a490616684ee1d6cd5fd011461d6f54eb68
+    Image:         docker.io/istio/proxyv2:1.30.9
+    Image ID:      docker.io/istio/proxyv2@sha256:501452e0c60ce82330870cdef34614278bd40e45003386efe18f86993256b1bc
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      istio-iptables
+      -p
+      15001
+      -z
+      15006
+      -u
+      1337
+      -m
+      REDIRECT
+      -i
+      *
+      -x
+      
+      -b
+      *
+      -d
+      15090,15021,15020
+      --log_output_level=default:info
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Thu, 10 Dec 2026 12:50:29 +0100
+      Finished:     Thu, 10 Dec 2026 12:50:29 +0100
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     2
+      memory:  1Gi
+    Requests:
+      cpu:        100m
+      memory:     128Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-2w4dd (ro)
+  istio-proxy:
+    Container ID:  containerd://4b3a96d0567a161f398acaf54f29b79c774218ea6fac2d6eb90420dd9437222b
+    Image:         docker.io/istio/proxyv2:1.30.9
+    Image ID:      docker.io/istio/proxyv2@sha256:501452e0c60ce82330870cdef34614278bd40e45003386efe18f86993256b1bc
+    Port:          15090/TCP (http-envoy-prom)
+    Host Port:     0/TCP (http-envoy-prom)
+    Args:
+      proxy
+      sidecar
+      --domain
+      $(POD_NAMESPACE).svc.cluster.local
+      --proxyLogLevel=warning
+      --proxyComponentLogLevel=misc:error
+      --log_output_level=default:info
+    State:          Running
+      Started:      Thu, 10 Dec 2026 12:50:30 +0100
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     2
+      memory:  1Gi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Readiness:  http-get http://:15021/healthz/ready delay=0s timeout=3s period=15s #success=1 #failure=4
+    Startup:    http-get http://:15021/healthz/ready delay=0s timeout=3s period=1s #success=1 #failure=600
+    Environment:
+      PILOT_CERT_PROVIDER:           istiod
+      CA_ADDR:                       istiod.istio-system.svc:15012
+      POD_NAME:                      curity-idsvr-runtime-5c5696bd9b-dgj99 (v1:metadata.name)
+      POD_NAMESPACE:                 curity (v1:metadata.namespace)
+      INSTANCE_IP:                    (v1:status.podIP)
+      SERVICE_ACCOUNT:                (v1:spec.serviceAccountName)
+      HOST_IP:                        (v1:status.hostIP)
+      ISTIO_CPU_LIMIT:               2 (limits.cpu)
+      PROXY_CONFIG:                  {}
+                                     
+      ISTIO_META_POD_PORTS:          [
+                                         {"name":"http-port","containerPort":8443,"protocol":"TCP"}
+                                         ,{"name":"health-check","containerPort":4465,"protocol":"TCP"}
+                                         ,{"name":"metrics","containerPort":4466,"protocol":"TCP"}
+                                     ]
+      ISTIO_META_APP_CONTAINERS:     idsvr-runtime
+      GOMEMLIMIT:                    1073741824 (limits.memory)
+      GOMAXPROCS:                    2 (limits.cpu)
+      ISTIO_META_CLUSTER_ID:         Kubernetes
+      ISTIO_META_NODE_NAME:           (v1:spec.nodeName)
+      ISTIO_META_INTERCEPTION_MODE:  REDIRECT
+      ISTIO_META_WORKLOAD_NAME:      curity-idsvr-runtime
+      ISTIO_META_OWNER:              kubernetes://apis/apps/v1/namespaces/curity/deployments/curity-idsvr-runtime
+      ISTIO_META_MESH_ID:            curitydemo
+      TRUST_DOMAIN:                  curitydemo
+      ISTIO_PROMETHEUS_ANNOTATIONS:  {"scrape":"true","path":"/metrics","port":"4466"}
+      ISTIO_KUBE_APP_PROBERS:        {"/app-health/idsvr-runtime/livez":{"httpGet":{"path":"/","port":4465,"scheme":"HTTP"},"timeoutSeconds":1},"/app-health/idsvr-runtime/readyz":{"httpGet":{"path":"/","port":4465,"scheme":"HTTP"},"timeoutSeconds":1}}
+    Mounts:
+      /etc/istio/pod from istio-podinfo (rw)
+      /etc/istio/proxy from istio-envoy (rw)
+      /run/secrets/workload-spiffe-uds from workload-socket (ro)
+      /var/lib/istio/data from istio-data (rw)
+      /var/run/secrets/credential-uds from credential-socket (rw)
+      /var/run/secrets/istio from istiod-ca-cert (rw)
+      /var/run/secrets/istio/crl from istio-ca-crl (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-2w4dd (ro)
+      /var/run/secrets/tokens from istio-token (rw)
+      /var/run/secrets/workload-spiffe-credentials from workload-certs (rw)
+      /var/run/secrets/workload-spiffe-uds from workload-socket (rw)
+  trust-init:
+    Container ID:   containerd://65d1682b6826e54ace962229497aee393b49e654913cf008820ff715d70786a2
+    Image:          trust_init:1.0
+    Image ID:       docker.io/library/import-2026-12-10@sha256:73360a694079c5feedb6e11dab550491410ee956c446d463ee7acc131dfb6877
+    Port:           <none>
+    Host Port:      <none>
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Thu, 10 Dec 2026 12:50:32 +0100
+      Finished:     Thu, 10 Dec 2026 12:50:32 +0100
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /spiffe-workload-api from spiffe-workload-api (ro)
+      /svids from svids (rw)
+      /tmp/startup-environment-variables from startup-environment-variables (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-2w4dd (ro)
+Containers:
+  idsvr-runtime:
+    Container ID:  
+    Image:         custom_idsvr:1.0
+    Image ID:      
+    Ports:         8443/TCP (http-port), 4465/TCP (health-check), 4466/TCP (metrics)
+    Host Ports:    0/TCP (http-port), 0/TCP (health-check), 0/TCP (metrics)
+    Args:
+      /opt/idsvr/bin/idsvr
+      -s
+      default
+      --no-admin
+    State:          Waiting
+      Reason:       CreateContainerConfigError
+    Ready:          False
+    Restart Count:  0
+    Liveness:       http-get http://:15020/app-health/idsvr-runtime/livez delay=30s timeout=1s period=10s #success=1 #failure=3
+    Readiness:      http-get http://:15020/app-health/idsvr-runtime/readyz delay=30s timeout=1s period=10s #success=3 #failure=3
+    Environment Variables from:
+      idsvr-secrets  Secret  Optional: false
+    Environment:
+      STATUS_CMD_PORT:  4465
+      LOGGING_LEVEL:    DEBUG
+    Mounts:
+      /opt/idsvr/etc/init/cluster.xml from cluster-xml (ro,path="cluster.xml")
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-2w4dd (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  workload-socket:
+    Type:              CSI (a Container Storage Interface (CSI) volume source)
+    Driver:            csi.spiffe.io
+    FSType:            
+    ReadOnly:          true
+    VolumeAttributes:  <none>
+  credential-socket:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  workload-certs:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  istio-envoy:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     Memory
+    SizeLimit:  <unset>
+  istio-data:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  istio-podinfo:
+    Type:  DownwardAPI (a volume populated by information about the pod)
+    Items:
+      metadata.labels -> labels
+      metadata.annotations -> annotations
+  istio-token:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  43200
+  istiod-ca-cert:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      istio-ca-root-cert
+    Optional:  false
+  istio-ca-crl:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      istio-ca-crl
+    Optional:  true
+  cluster-xml:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  curity-idsvr-cluster-config-xml
+    Optional:    false
+  spiffe-workload-api:
+    Type:              CSI (a Container Storage Interface (CSI) volume source)
+    Driver:            csi.spiffe.io
+    FSType:            
+    ReadOnly:          true
+    VolumeAttributes:  <none>
+  svids:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  startup-environment-variables:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-2w4dd:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                   From               Message
+  ----     ------     ----                  ----               -------
+  Normal   Scheduled  13m                   default-scheduler  Successfully assigned curity/curity-idsvr-runtime-5c5696bd9b-dgj99 to curitydemo-worker2
+  Normal   Pulling    13m                   kubelet            spec.initContainers{istio-init}: Pulling image "docker.io/istio/proxyv2:1.30.9"
+  Normal   Pulled     13m                   kubelet            spec.initContainers{istio-init}: Successfully pulled image "docker.io/istio/proxyv2:1.30.9" in 722ms (15.461s including waiting). Image size: 94649543 bytes.
+  Normal   Created    13m                   kubelet            spec.initContainers{istio-init}: Container created
+  Normal   Started    13m                   kubelet            spec.initContainers{istio-init}: Container started
+  Normal   Pulled     13m                   kubelet            spec.initContainers{istio-proxy}: Container image "docker.io/istio/proxyv2:1.30.9" already present on machine and can be accessed by the pod
+  Normal   Created    13m                   kubelet            spec.initContainers{istio-proxy}: Container created
+  Normal   Started    13m                   kubelet            spec.initContainers{istio-proxy}: Container started
+  Warning  Unhealthy  13m                   kubelet            spec.initContainers{istio-proxy}: Startup probe failed: Get "http://10.244.2.9:15021/healthz/ready": dial tcp 10.244.2.9:15021: connect: connection refused
+  Normal   Pulled     13m                   kubelet            spec.initContainers{trust-init}: Container image "trust_init:1.0" already present on machine and can be accessed by the pod
+  Normal   Created    13m                   kubelet            spec.initContainers{trust-init}: Container created
+  Normal   Started    13m                   kubelet            spec.initContainers{trust-init}: Container started
+  Normal   Pulled     3m8s (x47 over 13m)   kubelet            spec.containers{idsvr-runtime}: Container image "custom_idsvr:1.0" already present on machine and can be accessed by the pod
+  Warning  Failed     2m57s (x48 over 13m)  kubelet            spec.containers{idsvr-runtime}: Error: couldn't parse env file

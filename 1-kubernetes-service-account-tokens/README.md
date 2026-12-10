@@ -59,7 +59,7 @@ The script outputs the header and payload of the service account token used for 
 }
 {
   "aud": [
-    "https://login.curitydemo.example/oauth/v2/oauth-token"
+    "https://login.curitydemo.example/oauth/v2/oauth-anonymous"
   ],
   "exp": 1763380172,
   "iat": 1763376572,

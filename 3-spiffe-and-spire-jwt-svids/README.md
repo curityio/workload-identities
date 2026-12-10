@@ -72,7 +72,7 @@ The script outputs the header and payload of the SPIRE JWT SVID:
 }
 {
   "aud": [
-    "https://login.curitydemo.example/oauth/v2/oauth-token"
+    "https://login.curitydemo.example/oauth/v2/oauth-anonymous"
   ],
   "exp": 1763544838,
   "iat": 1763541238,
