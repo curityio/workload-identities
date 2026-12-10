@@ -16,6 +16,8 @@ curity:
       sidecar.istio.io/inject: 'true'
     serviceAccount:
       name: curity-idsvr-admin
+    logging:
+      level: DEBUG
 
   runtime:
     podLabels:

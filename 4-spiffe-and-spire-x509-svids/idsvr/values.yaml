@@ -19,6 +19,8 @@ curity:
       inject.istio.io/templates: 'sidecar,spire'
     serviceAccount:
       name: curity-idsvr-admin
+    logging:
+      level: DEBUG
 
     #
     # The init container configures the Curity Identity Server to trust the SPIFFE intermediate CA
