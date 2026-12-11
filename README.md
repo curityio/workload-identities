@@ -11,7 +11,7 @@ Workloads can also potentially use sender-constrained OAuth access tokens to har
 Deployments use a local Kubernetes cluster so your local computer needs the following prequisites:
 
 - Docker
-- KIND 0.30 or later
+- KIND 0.35 or later
 - Kubernetes CLI (kubectl)
 - Helm
 
