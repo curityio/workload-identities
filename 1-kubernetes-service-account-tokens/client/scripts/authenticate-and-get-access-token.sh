@@ -26,6 +26,7 @@ jwt_payload "$JWT_ASSERTION" | jq
 HTTP_STATUS=$(curl -s -X POST http://curity-idsvr-runtime-svc.curity:8443/oauth/v2/oauth-token \
      -H 'Content-Type: application/x-www-form-urlencoded' \
      -d 'grant_type=client_credentials' \
+     -d "client_id=jwt_assertion_client" \
      -d "client_assertion=$JWT_ASSERTION" \
      -d 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' \
      -d 'scope=reports' \

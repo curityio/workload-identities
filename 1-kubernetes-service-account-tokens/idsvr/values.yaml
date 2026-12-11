@@ -14,10 +14,14 @@ curity:
   admin:
     serviceAccount:
       name: curity-idsvr-admin
+    logging:
+      level: DEBUG
 
   runtime:
     serviceAccount:
       name: curity-idsvr-runtime
+    logging:
+      level: DEBUG
 
   config:
     uiEnabled: true

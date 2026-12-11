@@ -14,9 +14,10 @@ fi
 
 echo 'Splitting SPIFFE trust bundle into root and intermediate certificate authorities ...'
 awk 'BEGIN {c=0;} /BEGIN CERT/{c++} { print > "/tmp/cert." c ".pem"}' < /svids/svid_bundle.pem
-WORKLOAD_INTERMEDIATE_CA=$(cat /tmp/cert.2.pem | openssl base64 | tr -d '\n')
+
+WORKLOAD_INTERMEDIATE_CA=$(openssl base64 -A < /tmp/cert.2.pem)
 
 echo 'Writing environment variables for the main container ...'
-echo "WORKLOAD_INTERMEDIATE_CA=$WORKLOAD_INTERMEDIATE_CA" > /tmp/startup-environment-variables/.env
+printf "WORKLOAD_INTERMEDIATE_CA='%s'\n" "$WORKLOAD_INTERMEDIATE_CA" > /tmp/startup-environment-variables/.env
 
 echo 'Trust init container completed successfully'

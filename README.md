@@ -1,4 +1,4 @@
-# Workload Identities with OAuth
+# Workload Identity Federation with OAuth
 
 [![Quality](https://img.shields.io/badge/quality-demo-red)](https://curity.io/resources/code-examples/status/)
 [![Availability](https://img.shields.io/badge/availability-source-blue)](https://curity.io/resources/code-examples/status/)
@@ -11,7 +11,7 @@ Workloads can also potentially use sender-constrained OAuth access tokens to har
 Deployments use a local Kubernetes cluster so your local computer needs the following prequisites:
 
 - Docker
-- KIND 0.30 or later
+- KIND 0.35 or later
 - Kubernetes CLI (kubectl)
 - Helm
 

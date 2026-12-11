@@ -72,7 +72,7 @@ The script outputs the header and payload of the SPIRE JWT SVID:
 }
 {
   "aud": [
-    "https://login.curitydemo.example/oauth/v2/oauth-token"
+    "https://login.curitydemo.example/oauth/v2/oauth-anonymous"
   ],
   "exp": 1763544838,
   "iat": 1763541238,
@@ -108,5 +108,5 @@ The script then outputs the header and payload of the access token that the work
 Tear down the cluster when you have finished testing:
 
 ```bash
-./6-delete-cluster.sh
+./delete-cluster.sh
 ```

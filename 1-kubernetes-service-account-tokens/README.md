@@ -59,7 +59,7 @@ The script outputs the header and payload of the service account token used for 
 }
 {
   "aud": [
-    "https://login.curitydemo.example/oauth/v2/oauth-token"
+    "https://login.curitydemo.example/oauth/v2/oauth-anonymous"
   ],
   "exp": 1763380172,
   "iat": 1763376572,
@@ -112,5 +112,5 @@ The script then outputs the header and payload of the access token that the work
 Tear down the cluster when you have finished testing:
 
 ```bash
-./4-delete-cluster.sh
+./delete-cluster.sh
 ```

@@ -6,29 +6,32 @@
       <settings>
         <authorization-server xmlns="https://curity.se/ns/conf/profile/oauth">
           <client-authentication>
-            <asymmetrically-signed-jwt>
-              <signature-algorithm>ES256</signature-algorithm>
-            </asymmetrically-signed-jwt>
-            <using-jwt>
-              <client-id-mappings>
-                <client-id-mapping>
-                  <sub>spiffe://curitydemo/ns/applications/sa/workload-client</sub>
-                  <client-id>jwt_assertion_client</client-id>
-                </client-id-mapping>
-              </client-id-mappings>
-            </using-jwt>
+            <workload-identity-federation>
+              <jwt-assertion>
+                <trusted-issuer>
+                  <id>SPIRE</id>
+                  <issuer>https://oidc-discovery.curitydemo</issuer>
+                  <jwks-uri>
+                    <uri>https://spire-spiffe-oidc-discovery-provider.spire-server/keys</uri>
+                    <http-client>workload_trust_client</http-client>
+                  </jwks-uri>
+                  <signature-algorithm>ES256</signature-algorithm>
+                </trusted-issuer>
+              </jwt-assertion>
+            </workload-identity-federation>
           </client-authentication>
           <client-store>
             <config-backed>
               <client>
                 <id>jwt_assertion_client</id>
-                <jwks-uri>
-                  <uri>https://spire-spiffe-oidc-discovery-provider.spire-server/keys</uri>
-                  <http-client>workload_trust_client</http-client>
-                </jwks-uri>
-                <assertion-jwt-validation>
-                  <issuer>https://oidc-discovery.curitydemo</issuer>
-                </assertion-jwt-validation>
+                <workload-identity-federation>
+                  <jwt-assertion>
+                    <identity>
+                      <trusted-issuer>SPIRE</trusted-issuer>
+                      <subject>spiffe://curitydemo/ns/applications/sa/workload-client</subject>
+                    </identity>
+                  </jwt-assertion>
+                </workload-identity-federation>
                 <access-token-ttl>900</access-token-ttl>
                 <audience>api.curitydemo.example</audience>
                 <scope>reports</scope>
