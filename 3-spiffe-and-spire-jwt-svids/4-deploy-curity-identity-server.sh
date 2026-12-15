@@ -26,6 +26,11 @@ fi
 cp ../hooks/pre-commit ../.git/hooks
 
 #
+# Make sure we have the latest Docker image
+#
+docker pull curity.azurecr.io/curity/idsvr:latest
+
+#
 # Build the Docker image for this deployment
 #
 ./idsvr/build.sh

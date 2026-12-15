@@ -1,4 +1,4 @@
-FROM curity/idsvr-unstable:arm-11.7.0-b8b3cf43d8
+FROM curity.azurecr.io/curity/idsvr:latest
 
 #
 # Copy in XML configuration for this deployment
