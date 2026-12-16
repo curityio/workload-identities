@@ -19,7 +19,7 @@ function jwt_payload() {
 }
 
 echo 'Using JWT workload credential to authenticate and get an access token ...'
-JWT_ASSERTION="$(cat /var/run/secrets/kubernetes.io/serviceaccount/assertion)"
+JWT_ASSERTION="$(cat /var/run/secrets/workload-credential/assertion)"
 jwt_header  "$JWT_ASSERTION" | jq
 jwt_payload "$JWT_ASSERTION" | jq
 

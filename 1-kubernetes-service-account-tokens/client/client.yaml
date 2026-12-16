@@ -25,7 +25,7 @@ spec:
       - name: workload-client
         image: client:1.0
         volumeMounts:
-        - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        - mountPath: /var/run/secrets/workload-credential
           name: jwt-workload-credential
       volumes:
       - name: jwt-workload-credential
