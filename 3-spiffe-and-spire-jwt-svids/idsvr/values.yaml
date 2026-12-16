@@ -19,6 +19,8 @@ curity:
       inject.istio.io/templates: 'sidecar,spire'
     serviceAccount:
       name: curity-idsvr-admin
+    logging:
+      level: DEBUG
 
   runtime:
     podLabels:
@@ -27,6 +29,8 @@ curity:
       inject.istio.io/templates: 'sidecar,spire'
     serviceAccount:
       name: curity-idsvr-runtime
+    logging:
+      level: DEBUG
 
   config:
     uiEnabled: true

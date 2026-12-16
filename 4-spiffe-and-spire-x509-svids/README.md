@@ -118,5 +118,5 @@ This is a sender-constrained access token, as indicated by its `cnf` claim:
 Tear down the cluster when you have finished testing:
 
 ```bash
-./7-delete-cluster.sh
+./delete-cluster.sh
 ```

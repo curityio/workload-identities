@@ -9,7 +9,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 echo 'Building the trust init container ...'
 
-VERSION='v0.11.0'
+VERSION='v0.12.4'
 curl -s -L "https://github.com/spiffe/spiffe-helper/releases/download/$VERSION/spiffe-helper_${VERSION}_Linux-x86_64.tar.gz" > spiffe-helper.tar.gz
 if [ $? -ne 0 ]; then
   exit 1

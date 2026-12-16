@@ -6,29 +6,32 @@
       <settings>
         <authorization-server xmlns="https://curity.se/ns/conf/profile/oauth">
           <client-authentication>
-            <asymmetrically-signed-jwt>
-              <signature-algorithm>RS256</signature-algorithm>
-            </asymmetrically-signed-jwt>
-            <using-jwt>
-              <client-id-mappings>
-                <client-id-mapping>
-                  <sub>system:serviceaccount:applications:workload-client</sub>
-                  <client-id>jwt_assertion_client</client-id>
-                </client-id-mapping>
-              </client-id-mappings>
-            </using-jwt>
+            <workload-identity-federation>
+              <jwt-assertion>
+                <trusted-issuer>
+                  <id>Kubernetes</id>
+                  <issuer>https://kubernetes.default.svc.cluster.local</issuer>
+                  <jwks-uri>
+                    <uri>https://kubernetes.default.svc/openid/v1/jwks</uri>
+                    <http-client>workload_trust_client</http-client>
+                  </jwks-uri>
+                  <signature-algorithm>RS256</signature-algorithm>
+                </trusted-issuer>
+              </jwt-assertion>
+            </workload-identity-federation>
           </client-authentication>
           <client-store>
             <config-backed>
               <client>
                 <id>jwt_assertion_client</id>
-                <jwks-uri>
-                  <uri>https://kubernetes.default.svc/openid/v1/jwks</uri>
-                  <http-client>workload_trust_client</http-client>
-                </jwks-uri>
-                <assertion-jwt-validation>
-                  <issuer>https://kubernetes.default.svc.cluster.local</issuer>
-                </assertion-jwt-validation>
+                <workload-identity-federation>
+                  <jwt-assertion>
+                    <identity>
+                      <trusted-issuer>Kubernetes</trusted-issuer>
+                      <subject>system:serviceaccount:applications:workload-client</subject>
+                    </identity>
+                  </jwt-assertion>
+                </workload-identity-federation>
                 <access-token-ttl>900</access-token-ttl>
                 <audience>api.curitydemo.example</audience>
                 <scope>reports</scope>

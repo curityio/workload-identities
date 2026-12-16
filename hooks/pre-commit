@@ -15,7 +15,7 @@ git diff --cached --name-only | while read FILE; do
   if [ "$IS_XML_FILE" != '' ]; then
     
     LICENSE_KEY=$(cat $FILE | grep 'license-key' | sed -r "s/^(.*)<license-key>(.*)<\/license-key>$/\2/i")
-    if [ "$LICENSE_KEY" != '' ]; then
+    if [ "$LICENSE_KEY" != '' ] && [ "$LICENSE_KEY" != '#{LICENSE_KEY}' ]; then
 
       echo "*** Attempting to check a Curity license into a public GitHub repository ***"
       exit 1

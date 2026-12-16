@@ -34,4 +34,4 @@ spec:
           - serviceAccountToken:
               path: assertion
               expirationSeconds: 3600
-              audience: 'https://login.curitydemo.example/oauth/v2/oauth-token'
+              audience: 'https://login.curitydemo.example/oauth/v2/oauth-anonymous'
